@@ -1,0 +1,120 @@
+/* ============ scene ============ */
+:root {
+  --yellow: #FFD200;
+  --ink: #141414;
+  --tongue: #F0862B;
+  --dx: 54vw; /* дальность полёта */
+}
+
+html, body {
+  height: 100%;
+  background: var(--yellow);
+}
+
+body {
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  background: var(--yellow);
+  overflow: hidden;
+}
+
+/* ============ ghost ============ */
+.ghost-wrap {
+  position: absolute;
+  top: 22vh;
+  left: 8vw;
+  width: clamp(200px, 42vmin, 430px);
+  will-change: transform;
+}
+
+.ghost {
+  width: 100%;
+  height: auto;
+}
+
+.ghost-body {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 11;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ghost-inner {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.eyes circle {
+  fill: var(--ink);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mouth {
+  fill: var(--ink);
+}
+
+.tongue {
+  fill: var(--tongue);
+}
+
+/* ============ speed streaks ============ */
+.streaks {
+  position: absolute;
+  left: -24%;
+  top: 52%;
+  width: 42%;
+  height: 38%;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  top: var(--t);
+  width: var(--w);
+  height: 9px;
+  border-radius: 999px;
+}
+
+.bar-white { background: #fff; }
+.bar-yellow { background: var(--yellow); }
+
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.dot-a { top: 6%;  left: -32%; }
+.dot-b { top: 58%; left: -44%; }
+
+/* ============ shadow ============ */
+.shadow {
+  position: absolute;
+  top: 66vh;
+  left: 8vw;
+  width: clamp(190px, 38vmin, 400px);
+  height: clamp(10px, 2.2vmin, 22px);
+  background: var(--ink);
+  border-radius: 50%;
+  opacity: .92;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  :root { --dx: 28vw; }
+  .ghost-wrap { width: 56vw; top: 24vh; }
+  .shadow { width: 50vw; top: 62vh; }
+}

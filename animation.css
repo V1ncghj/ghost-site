@@ -1,0 +1,82 @@
+/* ============ ghost flight loop (5s) ============ */
+/* phases: rest-left 0-3% | fly right 3-40% | rest-right 40-54% | fly left 54-95% | rest 95-100% */
+
+@keyframes fly {
+  0%   { transform: translate(0, 0) rotate(0deg); animation-timing-function: ease-in; }
+  3%   { transform: translate(calc(var(--dx) * .04), -0.4vh) rotate(3deg); animation-timing-function: ease-out; }
+  22%  { transform: translate(calc(var(--dx) * .59), -1.2vh) rotate(9deg); }
+  40%  { transform: translate(var(--dx), 0) rotate(2deg); animation-timing-function: ease-out; }
+  44%  { transform: translate(calc(var(--dx) * 1.02), 0.3vh) rotate(0deg); animation-timing-function: linear; }
+  54%  { transform: translate(calc(var(--dx) * 1.02), 0) rotate(0deg); animation-timing-function: ease-in; }
+  58%  { transform: translate(calc(var(--dx) * .96), -0.4vh) rotate(-3deg); animation-timing-function: ease-out; }
+  76%  { transform: translate(calc(var(--dx) * .43), -1.2vh) rotate(-9deg); }
+  95%  { transform: translate(calc(var(--dx) * .02), 0) rotate(-2deg); animation-timing-function: ease-out; }
+  97%  { transform: translate(0, 0.2vh) rotate(0deg); animation-timing-function: linear; }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes shadow-move {
+  0%   { transform: translate(0, 0) scaleX(1); animation-timing-function: ease-in; }
+  3%   { transform: translate(calc(var(--dx) * .04), 0) scaleX(1.05); animation-timing-function: ease-out; }
+  22%  { transform: translate(calc(var(--dx) * .59), 0) scaleX(1.18); }
+  40%  { transform: translate(var(--dx), 0) scaleX(1.04); animation-timing-function: ease-out; }
+  44%  { transform: translate(calc(var(--dx) * 1.02), 0) scaleX(1); animation-timing-function: linear; }
+  54%  { transform: translate(calc(var(--dx) * 1.02), 0) scaleX(1); animation-timing-function: ease-in; }
+  58%  { transform: translate(calc(var(--dx) * .96), 0) scaleX(1.05); animation-timing-function: ease-out; }
+  76%  { transform: translate(calc(var(--dx) * .43), 0) scaleX(1.18); }
+  95%  { transform: translate(calc(var(--dx) * .02), 0) scaleX(1.04); animation-timing-function: ease-out; }
+  97%  { transform: translate(0, 0) scaleX(1); animation-timing-function: linear; }
+  100% { transform: translate(0, 0) scaleX(1); }
+}
+
+/* streaks visible only while flying */
+@keyframes streak-gate {
+  0%, 2%   { opacity: 0; }
+  4%       { opacity: 1; }
+  36%      { opacity: 1; }
+  39%, 55% { opacity: 0; }
+  57%      { opacity: 1; }
+  91%      { opacity: 1; }
+  94%, 100%{ opacity: 0; }
+}
+
+@keyframes bar-pulse {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0.72); }
+}
+
+@keyframes dot-fly {
+  0%   { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(-9vmin); opacity: 0; }
+}
+
+/* blink during the right-side rest */
+@keyframes blink {
+  0%, 44.5%, 48.5%, 100% { transform: scaleY(1); }
+  46.5%                  { transform: scaleY(0.12); }
+}
+
+.ghost-wrap { animation: fly 5s infinite; }
+.shadow     { animation: shadow-move 5s infinite; }
+.streaks    { animation: streak-gate 5s infinite; }
+.eyes       { animation: blink 5s infinite; }
+
+.bar:nth-child(1) { animation: bar-pulse .22s ease-in-out infinite alternate; }
+.bar:nth-child(2) { animation: bar-pulse .3s  .07s ease-in-out infinite alternate; }
+.bar:nth-child(3) { animation: bar-pulse .26s .03s ease-in-out infinite alternate; }
+.bar:nth-child(4) { animation: bar-pulse .34s .11s ease-in-out infinite alternate; }
+
+.bar, .dot {
+  transform-origin: left center;
+  transform-box: fill-box;
+}
+
+.dot-a { animation: dot-fly .6s ease-out infinite; }
+.dot-b { animation: dot-fly .6s .25s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost-wrap, .shadow, .streaks, .eyes, .bar, .dot {
+    animation: none;
+  }
+  .streaks, .dot { opacity: 0; }
+}
