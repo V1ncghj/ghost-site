@@ -4,24 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ghost</title>
-<style>
-  html, body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    background: #FFD200;
-    overflow: hidden;
-  }
-  .ghost {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-    transform: scale(1.02);
-  }
-</style>
+<link rel="stylesheet" href="reset.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="animation.css">
 </head>
 <body>
-  <img class="ghost" src="ghost.gif" alt="Летящий призрак">
+
+<div class="scene">
+  <div class="ghost-wrap">
+    <svg class="ghost" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path class="ghost-body" d="M40 172 L40 92 C40 46 70 20 110 20 C150 20 180 46 180 92 L180 172 C172 156 160 154 150 166 C140 178 128 178 118 166 C108 154 96 154 86 166 C76 178 64 178 54 166 C48 159 43 158 40 172 Z"/>
+      <path class="ghost-inner" d="M63 150 L63 94 C63 58 83 40 108 38"/>
+      <g class="eyes">
+        <circle cx="88" cy="98" r="8"/>
+        <circle cx="132" cy="98" r="8"/>
+      </g>
+      <path class="mouth" d="M96 116 Q110 128 124 116 Q120 138 110 138 Q100 138 96 116 Z"/>
+      <ellipse class="tongue" cx="110" cy="130" rx="8" ry="4.5"/>
+    </svg>
+    <div class="streaks">
+      <span class="bar bar-white" style="--w:62%; --t:0%;"></span>
+      <span class="bar bar-yellow" style="--w:46%; --t:24%;"></span>
+      <span class="bar bar-white" style="--w:74%; --t:48%;"></span>
+      <span class="bar bar-yellow" style="--w:32%; --t:72%;"></span>
+      <span class="dot dot-a"></span>
+      <span class="dot dot-b"></span>
+    </div>
+  </div>
+  <div class="shadow"></div>
+</div>
+
 </body>
 </html>
